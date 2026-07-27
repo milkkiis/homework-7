@@ -1,0 +1,114 @@
+<!-- Веб-формы - это элементы, которые поволяют пользователю вводить данные и отправлять их на сервер для обработки, регистрация в соц сетях, оформление заказов и т.д. 
+ 
+method - метод отправки данных
+method="post" - для отправки данных, регистрация, загрузка файлов 
+method="get" - для получения данных, поиск, фильтры
+
+placeholder - текст внутри формы, который исчезает при ее заполнении, <input type="email" placeholder="Введите ваш email">
+required - атрибут, который делает поле обязательным для заполнения
+autocomplete - атрибут, отвечающий за автозаполнение данных, которые вводились пользователем ранее
+maxlength - обозначает максимальное зачение символов, который пользователь может ввести в поле
+
+Формы входа 
+Цель - авторизация уже зарегестрированная пользователя
+чаще всего вкллючает: email, пароль
+
+Формы подписки
+Зполнение email для рассылки новостей/акций и т.д.
+включает: email, кнопку "Подписаться"
+
+Поисковые формы
+отображвется пустым полем, type="search"
+также может включать: автоподсказки, фильтры и т.д.
+
+Опросы и анкеты
+Может включать в себя разные варианты форм и кнопок
+Чекбоксы type="checkbox" для множественного выбора
+Шкалы оценки type="range"для рейтингов и другие-->
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Формы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <form class="reg-form" action="/register" method="post">
+        <fieldset>
+            <legend>Регистрация нового пользователя</legend>
+            <div class="form-group">
+                <label>Имя</label>
+                <input type="text" name="name" placeholder="Введите имя" required maxlength="50">
+            </div>
+
+            <!-- Арибут class используется для стилизации определенного фрагмента в css и обозначается .form-group {}-->
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="you@email.ru"
+                pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                title="Введите email в формате name@example.com">
+            </div>
+
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" name="password" placeholder="Минимум 8 символов" required minlength="8" autocomplete="new-password"
+                title="Пароль должен содержать минимум 8 символов">
+            </div>
+            
+            <div class="form-group">
+                <label>О себе</label>
+                <textarea name="bio" rows="4" placeholder="Расскажите немного о себе" maxlength="300"></textarea>
+            </div>
+
+            <!-- Кнопка button type="submit" отправляет данные на сервер, кнопка type="reset" value="Очистить форму" очищает форму не взаимодействуя с сервером-->
+            <button type="submit">Зарегистрироваться</button>
+            <input type="reset" value="Очистить форму">
+        </fieldset>
+    </form>
+
+    <hr>
+
+    <form class="feedback-form" action="/feedback" method="POST">
+    <fieldset>
+        <legend>Обратная связь</legend>
+
+        <div class="form-group">
+        <label>Тема обращения</label>
+        <select id="fb-topic" name="topic" required>
+            <option value="" disabled selected>Выберите тему</option>
+            <option value="bug">Сообщить об ошибке</option>
+            <option value="suggestion">Предложение</option>
+            <option value="question">Вопрос по сервису</option>
+            <option value="other">Другое</option>
+        </select>
+        </div>
+
+        <div class="form-group">
+        <label>Сообщение</label>
+        <textarea id="fb-message" name="message" rows="5" placeholder="Опишите ваш вопрос" required></textarea>
+        </div>
+
+        <div class="form-group checkbox-group">
+        <legend class="mini-legend">Как с вами связаться</legend>
+        <label><input type="checkbox" name="contact" value="email"> По email</label>
+        <label><input type="checkbox" name="contact" value="phone"> По телефону</label>
+        <label><input type="checkbox" name="contact" value="none"> Ответ не требуется</label>
+        </div>
+
+        <button type="submit">Отправить</button>
+    </fieldset>
+    </form>
+
+    <hr>
+
+    <form class="search-form" action="/search" method="GET" role="search">
+    <label for="search-input" class="visually-hidden">Поиск по базе знаний</label>
+    <input type="search" id="search-input" name="q" placeholder="Поиск по базе знаний...">
+    <button type="submit">Найти</button>
+    </form>
+</body>
+</html>
